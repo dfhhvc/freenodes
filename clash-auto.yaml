@@ -98,8 +98,8 @@ proxy-groups:
 
   - name: 视频带宽
     type: url-test
-    url: https://proof.ovh.net/files/1Mb.dat
-    interval: 1800
+    url: "https://speed.cloudflare.com/__down?bytes=131072"
+    interval: 3600
     tolerance: 100
     lazy: false
     use:
