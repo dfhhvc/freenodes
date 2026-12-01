@@ -1,0 +1,95 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+external-controller: 127.0.0.1:9090
+secret: ""
+
+profile:
+  store-selected: true
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+
+proxy-providers:
+  barabama:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml"
+    interval: 21600
+    path: ./providers/barabama.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+    health-check:
+      enable: false
+
+  anaer:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/anaer/Sub@main/clash.yaml"
+    interval: 21600
+    path: ./providers/anaer.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+    health-check:
+      enable: false
+
+  ermaozi:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/ermaozi/get_subscribe@main/subscribe/clash.yml"
+    interval: 21600
+    path: ./providers/ermaozi.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+    health-check:
+      enable: false
+
+  chengaopan:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/chengaopan/AutoMergePublicNodes@master/list.yml"
+    interval: 21600
+    path: ./providers/chengaopan.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+    health-check:
+      enable: false
+
+proxy-groups:
+  - name: AUTO
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 100
+    lazy: true
+    use:
+      - barabama
+      - anaer
+      - ermaozi
+      - chengaopan
+
+  - name: 手动
+    type: select
+    use:
+      - barabama
+      - anaer
+      - ermaozi
+      - chengaopan
+
+rules:
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,AUTO
