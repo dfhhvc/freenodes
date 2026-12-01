@@ -3,6 +3,8 @@ allow-lan: false
 mode: rule
 log-level: warning
 ipv6: false
+unified-delay: true
+tcp-concurrent: true
 external-controller: 127.0.0.1:9090
 secret: ""
 
@@ -28,6 +30,30 @@ dns:
     - 119.29.29.29
 
 proxy-providers:
+  nomorewalls:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list.yml"
+    interval: 14400
+    path: ./providers/nomorewalls.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+
+  ripaojiedian:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/ripaojiedian/freenode@main/clash"
+    interval: 14400
+    path: ./providers/ripaojiedian.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+
+  ermaozi:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/ermaozi/get_subscribe@main/subscribe/clash.yml"
+    interval: 14400
+    path: ./providers/ermaozi.yaml
+    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
+
   barabama:
     type: http
     url: "https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml"
@@ -35,8 +61,6 @@ proxy-providers:
     path: ./providers/barabama.yaml
     filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
-    health-check:
-      enable: false
 
   anaer:
     type: http
@@ -45,51 +69,60 @@ proxy-providers:
     path: ./providers/anaer.yaml
     filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
-    health-check:
-      enable: false
 
-  ermaozi:
+  mahdibland:
     type: http
-    url: "https://cdn.jsdelivr.net/gh/ermaozi/get_subscribe@main/subscribe/clash.yml"
+    url: "https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge_yaml.yml"
     interval: 21600
-    path: ./providers/ermaozi.yaml
+    path: ./providers/mahdibland.yaml
     filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
-    health-check:
-      enable: false
-
-  chengaopan:
-    type: http
-    url: "https://cdn.jsdelivr.net/gh/chengaopan/AutoMergePublicNodes@master/list.yml"
-    interval: 21600
-    path: ./providers/chengaopan.yaml
-    filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
-    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
-    health-check:
-      enable: false
 
 proxy-groups:
-  - name: AUTO
+  - name: 最快
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    lazy: false
+    proxies:
+      - 精挑
+      - 海量
+
+  - name: 精挑
     type: url-test
     url: https://www.gstatic.com/generate_204
-    interval: 600
+    interval: 120
+    tolerance: 50
+    lazy: true
+    use:
+      - nomorewalls
+      - ripaojiedian
+      - ermaozi
+
+  - name: 海量
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 3600
     tolerance: 100
     lazy: true
     use:
       - barabama
       - anaer
-      - ermaozi
-      - chengaopan
+      - mahdibland
 
   - name: 手动
     type: select
     use:
+      - nomorewalls
+      - ripaojiedian
+      - ermaozi
       - barabama
       - anaer
-      - ermaozi
-      - chengaopan
+      - mahdibland
 
 rules:
+  - DOMAIN-SUFFIX,jsdelivr.net,最快
+  - DOMAIN-SUFFIX,githubusercontent.com,最快
   - DOMAIN-SUFFIX,cn,DIRECT
   - GEOIP,CN,DIRECT
-  - MATCH,AUTO
+  - MATCH,最快
