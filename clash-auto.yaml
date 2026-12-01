@@ -90,9 +90,9 @@ proxy-groups:
 
   - name: 精挑
     type: url-test
-    url: "https://speed.cloudflare.com/__down?bytes=50000"
-    interval: 300
-    tolerance: 30
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 50
     lazy: true
     use:
       - nomorewalls
