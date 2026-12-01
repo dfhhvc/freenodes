@@ -30,6 +30,14 @@ dns:
     - 119.29.29.29
 
 proxy-providers:
+  fastpool:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml"
+    interval: 7200
+    path: ./providers/fastpool.yaml
+    filter: '(?i)([5-9]|1\d|2\d)\.\dMB/s'
+    exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|群组|防失联|免费|机场)"
+
   nomorewalls:
     type: http
     url: "https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list.yml"
@@ -79,6 +87,24 @@ proxy-providers:
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
 
 proxy-groups:
+  - name: 视频快线
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 120
+    lazy: false
+    proxies:
+      - 视频带宽
+      - 精挑
+
+  - name: 视频带宽
+    type: url-test
+    url: https://proof.ovh.net/files/1Mb.dat
+    interval: 1800
+    tolerance: 100
+    lazy: false
+    use:
+      - fastpool
+
   - name: 最快
     type: fallback
     url: https://www.gstatic.com/generate_204
@@ -113,6 +139,7 @@ proxy-groups:
   - name: 手动
     type: select
     use:
+      - fastpool
       - nomorewalls
       - ripaojiedian
       - ermaozi
@@ -123,6 +150,7 @@ proxy-groups:
 rules:
   - DOMAIN-SUFFIX,jsdelivr.net,最快
   - DOMAIN-SUFFIX,githubusercontent.com,最快
+  - DOMAIN-SUFFIX,video.twimg.com,视频快线
   - DOMAIN-SUFFIX,cn,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,最快
