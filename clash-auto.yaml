@@ -30,12 +30,22 @@ dns:
     - 119.29.29.29
 
 proxy-providers:
+  video:
+    type: http
+    url: "https://cdn.jsdelivr.net/gh/dfhhvc/freenodes@main/video.yaml"
+    interval: 900
+    path: ./providers/video.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 180
+
   fastpool:
     type: http
     url: "https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml"
     interval: 7200
     path: ./providers/fastpool.yaml
-    filter: '(?i)([5-9]|1\d|2\d)\.\dMB/s'
+    filter: '(?i)([1-9]|1\d|2\d)\.\dMB/s'
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|群组|防失联|免费|机场)"
 
   nomorewalls:
@@ -57,7 +67,7 @@ proxy-providers:
   ermaozi:
     type: http
     url: "https://cdn.jsdelivr.net/gh/ermaozi/get_subscribe@main/subscribe/clash.yml"
-    interval: 14400
+    interval: 7200
     path: ./providers/ermaozi.yaml
     filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
@@ -65,7 +75,7 @@ proxy-providers:
   barabama:
     type: http
     url: "https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml"
-    interval: 21600
+    interval: 14400
     path: ./providers/barabama.yaml
     filter: "(?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)"
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
@@ -87,22 +97,25 @@ proxy-providers:
     exclude-filter: "(?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)"
 
 proxy-groups:
-  - name: 视频快线
+  - name: 视频专线
     type: fallback
     url: https://www.gstatic.com/generate_204
-    interval: 120
+    interval: 60
+    timeout: 3000
     lazy: false
     proxies:
       - 视频带宽
       - 精挑
+      - 海量
 
   - name: 视频带宽
-    type: url-test
-    url: "https://speed.cloudflare.com/__down?bytes=131072"
-    interval: 3600
-    tolerance: 100
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 60
+    timeout: 3000
     lazy: false
     use:
+      - video
       - fastpool
 
   - name: 最快
@@ -114,6 +127,7 @@ proxy-groups:
     proxies:
       - 精挑
       - 海量
+      - 视频带宽
 
   - name: 精挑
     type: url-test
@@ -139,7 +153,12 @@ proxy-groups:
 
   - name: 手动
     type: select
+    proxies:
+      - 视频带宽
+      - 精挑
+      - 海量
     use:
+      - video
       - fastpool
       - nomorewalls
       - ripaojiedian
@@ -151,7 +170,7 @@ proxy-groups:
 rules:
   - DOMAIN-SUFFIX,jsdelivr.net,最快
   - DOMAIN-SUFFIX,githubusercontent.com,最快
-  - DOMAIN-SUFFIX,video.twimg.com,视频快线
+  - DOMAIN-SUFFIX,video.twimg.com,视频专线
   - DOMAIN-SUFFIX,cn,DIRECT
   - GEOIP,CN,DIRECT
   - MATCH,最快
