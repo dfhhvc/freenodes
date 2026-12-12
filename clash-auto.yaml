@@ -29,62 +29,71 @@ dns:
 proxy-providers:
   video:
     type: http
-    url: https://cdn.jsdelivr.net/gh/dfhhvc/freenodes@main/video.yaml
-    interval: 900
+    url: https://dfhhvc.github.io/freenodes/video.yaml
+    interval: 300
     path: ./providers/video.yaml
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
-      interval: 180
+      interval: 120
   fastpool:
     type: http
-    url: https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml
+    url: https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
     interval: 7200
     path: ./providers/fastpool.yaml
     filter: (?i)([1-9]|1\d|2\d)\.\dMB/s
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|群组|防失联|免费|机场)
   nomorewalls:
     type: http
-    url: https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list.yml
+    url: https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
     interval: 14400
     path: ./providers/nomorewalls.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   ripaojiedian:
     type: http
-    url: https://cdn.jsdelivr.net/gh/ripaojiedian/freenode@main/clash
+    url: https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
     interval: 14400
     path: ./providers/ripaojiedian.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   ermaozi:
     type: http
-    url: https://cdn.jsdelivr.net/gh/ermaozi/get_subscribe@main/subscribe/clash.yml
+    url: https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
     interval: 7200
     path: ./providers/ermaozi.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   barabama:
     type: http
-    url: https://cdn.jsdelivr.net/gh/Barabama/FreeNodes@main/nodes/merged.yaml
+    url: https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
     interval: 14400
     path: ./providers/barabama.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   anaer:
     type: http
-    url: https://cdn.jsdelivr.net/gh/anaer/Sub@main/clash.yaml
+    url: https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml
     interval: 21600
     path: ./providers/anaer.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   mahdibland:
     type: http
-    url: https://cdn.jsdelivr.net/gh/mahdibland/V2RayAggregator@master/sub/sub_merge_yaml.yml
+    url: https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
     interval: 21600
     path: ./providers/mahdibland.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
+  video2:
+    type: http
+    url: https://cdn.jsdelivr.net/gh/dfhhvc/freenodes@main/video.yaml
+    interval: 3600
+    path: ./providers/video2.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
 proxy-groups:
 - name: 视频专线
   type: fallback
@@ -98,15 +107,17 @@ proxy-groups:
   - 海量
   - 兜底
 - name: 视频带宽
-  type: fallback
+  type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 60
   timeout: 3000
   lazy: false
   use:
   - video
+  - video2
   - fastpool
   proxies: []
+  tolerance: 30
 - name: 最快
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -116,6 +127,7 @@ proxy-groups:
   proxies:
   - 精挑
   - 海量
+  - 视频带宽
   - 兜底
 - name: 精挑
   type: url-test
@@ -144,12 +156,10 @@ proxy-groups:
   timeout: 3000
   lazy: false
   proxies:
-  - V01-RU-hy2
-  - V02-US-V2
-  - V03-TW-AnyTLS
-  - V04-TW-AnyTLS3
-  - V05-HK-AnyTLS
-  - V06-US-Hy6
+  - S01-🇭🇰 香港 | HKG 7
+  - S02-🇹🇼 台湾
+  - S03-🇺🇸_US_美国_IPV4 (7)
+  - S04-🇺🇸_US_美国_IPV4 (6)
 - name: 手动
   type: select
   proxies:
@@ -160,6 +170,7 @@ proxy-groups:
   - 海量
   use:
   - video
+  - video2
   - fastpool
   - nomorewalls
   - ripaojiedian
@@ -175,31 +186,14 @@ rules:
 - GEOIP,CN,DIRECT
 - MATCH,最快
 proxies:
-- auth: 41edb44c8e
-  name: V01-RU-hy2
-  password: 41edb44c8e
-  port: 11592
-  server: 103.88.243.142
-  skip-cert-verify: true
-  sni: srv-17e124.21freedom.net
-  tls: false
-  type: hysteria2
-- type: vmess
-  name: V02-US-V2
-  server: 199.181.197.1
+- name: S01-🇭🇰 香港 | HKG 7
+  server: 56481.df6h451rh.xin
   port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  tls: true
-  servername: guanwang.awsno.com
-  sni: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: V03-TW-AnyTLS
+  type: anytls
+  password: 2902c46c8493
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: S02-🇹🇼 台湾
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   type: anytls
@@ -208,35 +202,31 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: V04-TW-AnyTLS3
-  server: er8u54dh.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 2902c46c8493
-  udp: true
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- type: anytls
-  name: V05-HK-AnyTLS
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: V06-US-Hy6
-  server: 38.6.222.132
+- type: hysteria
+  name: S03-🇺🇸_US_美国_IPV4 (7)
+  server: 38.6.222.131
   port: 11008
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
   sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
-  udp: true
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: S04-🇺🇸_US_美国_IPV4 (6)
+  server: 38.6.222.132
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
