@@ -1,6 +1,6 @@
 proxies:
 - auth: 41edb44c8e
-  name: V01-RU-hy2
+  name: P01-RU-hy2
   password: 41edb44c8e
   port: 11592
   server: 103.88.243.142
@@ -9,7 +9,7 @@ proxies:
   tls: false
   type: hysteria2
 - type: vmess
-  name: V02-US-V2
+  name: P02-US-V2
   server: 199.181.197.1
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -23,7 +23,7 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: V03-TW-AnyTLS
+- name: P03-TW-AnyTLS
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   type: anytls
@@ -32,7 +32,7 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: V04-TW-AnyTLS3
+- name: P04-TW-AnyTLS3
   server: er8u54dh.df6h451rh.xin
   port: 443
   type: anytls
@@ -41,7 +41,7 @@ proxies:
   sni: px.ads.linkedin.com
   skip-cert-verify: true
 - type: anytls
-  name: V05-HK-AnyTLS
+  name: P05-HK-AnyTLS
   server: 5641sdds.df6h451rh.xin
   port: 443
   password: 0324fbc29561
@@ -50,7 +50,7 @@ proxies:
   sni: images.ctfassets.net
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: V06-US-Hy6
+- name: P06-US-Hy6
   server: 38.6.222.132
   port: 11008
   type: hysteria
