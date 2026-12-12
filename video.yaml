@@ -1,15 +1,21 @@
 proxies:
+- name: P01-🇭🇰 香港 | HKG 7
+  server: 56481.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  sni: images.ctfassets.net
+  skip-cert-verify: true
 - auth: 41edb44c8e
-  name: P01-RU-hy2
+  name: P02-🇷🇺RU_1|3.2MB/s
   password: 41edb44c8e
   port: 11592
   server: 103.88.243.142
   skip-cert-verify: true
   sni: srv-17e124.21freedom.net
-  tls: false
   type: hysteria2
 - type: vmess
-  name: P02-US-V2
+  name: P03-🇺🇸_US_美国_IPV4 (2)
   server: 199.181.197.1
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -23,7 +29,45 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- name: P03-TW-AnyTLS
+- name: P04-🇹🇼 台湾3
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: P05-🇯🇵 日本 | JPN 2
+  server: f01.fzvip1.com
+  port: 27160
+  type: trojan
+  password: 13ad57a3-0db2-417d-9da3-85c6842c2534
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: P06-🇺🇸 美国 | USA 14
+  server: f01.fzvip1.com
+  port: 27240
+  type: trojan
+  password: 13ad57a3-0db2-417d-9da3-85c6842c2534
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- type: hysteria
+  name: P07-🇺🇸_US_美国_IPV4 (7)
+  server: 38.6.222.131
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- name: P08-🇹🇼 台湾
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
   type: anytls
@@ -32,35 +76,3 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: P04-TW-AnyTLS3
-  server: er8u54dh.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 2902c46c8493
-  udp: true
-  sni: px.ads.linkedin.com
-  skip-cert-verify: true
-- type: anytls
-  name: P05-HK-AnyTLS
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: P06-US-Hy6
-  server: 38.6.222.132
-  port: 11008
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 11
-  down: 55
-  protocol: udp
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  udp: true
