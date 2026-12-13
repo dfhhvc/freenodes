@@ -93,8 +93,8 @@ proxy-groups:
   timeout: 2500
   lazy: false
   proxies:
-  - 精选
   - 长期线路
+  - 精选
   - 视频带宽
   - 精挑
   - 海量
@@ -219,7 +219,7 @@ proxies:
   - 1.1.1.1
 - name: W3-WARP
   type: wireguard
-  server: 162.159.193.10
+  server: engage.cloudflareclient.com
   port: 2408
   ip: 172.16.0.2
   private-key: '+H2+J9zFh3kPJljK7Tc5FMYVKtZu3of8p4k+m84lEXc='
