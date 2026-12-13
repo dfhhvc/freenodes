@@ -93,9 +93,9 @@ proxy-groups:
   timeout: 2500
   lazy: false
   proxies:
+  - 长期线路
   - 精选
   - 视频带宽
-  - 长期线路
   - 精挑
   - 海量
   - 兜底
