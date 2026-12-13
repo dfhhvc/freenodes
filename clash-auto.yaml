@@ -38,97 +38,101 @@ proxy-providers:
       interval: 120
   fastpool:
     type: http
-    url: https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
     interval: 7200
     path: ./providers/fastpool.yaml
     filter: (?i)([1-9]|1\d|2\d)\.\dMB/s
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|群组|防失联|免费|机场)
   nomorewalls:
     type: http
-    url: https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/peasoft/NoMoreWalls/master/list.yml
     interval: 14400
     path: ./providers/nomorewalls.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   ripaojiedian:
     type: http
-    url: https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
+    url: https://ghproxy.net/https://raw.githubusercontent.com/ripaojiedian/freenode/main/clash
     interval: 14400
     path: ./providers/ripaojiedian.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   ermaozi:
     type: http
-    url: https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
     interval: 7200
     path: ./providers/ermaozi.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   barabama:
     type: http
-    url: https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/Barabama/FreeNodes/main/nodes/merged.yaml
     interval: 14400
     path: ./providers/barabama.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   anaer:
     type: http
-    url: https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/anaer/Sub/main/clash.yaml
     interval: 21600
     path: ./providers/anaer.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
   mahdibland:
     type: http
-    url: https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
+    url: https://ghproxy.net/https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
     interval: 21600
     path: ./providers/mahdibland.yaml
     filter: (?i)(香港|HK|Hong ?Kong|新加坡|SG|Singapore|日本|JP|Japan|美国|US|United ?States|韩国|KR|Korea|台湾|TW|Taiwan)
     exclude-filter: (?i)(官网|地址|更新|订阅|到期|剩余|流量|过期|公告|邀请|试用|Telegram|Tele|群组|防失联|免费|机场)
-  video2:
-    type: http
-    url: https://cdn.jsdelivr.net/gh/dfhhvc/freenodes@main/video.yaml
-    interval: 3600
-    path: ./providers/video2.yaml
-    health-check:
-      enable: true
-      url: https://www.gstatic.com/generate_204
-      interval: 300
 proxy-groups:
 - name: 视频专线
   type: fallback
   url: https://www.gstatic.com/generate_204
   interval: 45
-  timeout: 3000
+  timeout: 2500
   lazy: false
   proxies:
+  - 精选
+  - 长期线路
   - 视频带宽
   - 精挑
   - 海量
   - 兜底
-- name: 视频带宽
-  type: url-test
-  url: https://www.gstatic.com/generate_204
-  interval: 60
-  timeout: 3000
-  lazy: false
-  use:
-  - video
-  - video2
-  - fastpool
-  proxies: []
-  tolerance: 30
-- name: 最快
+- name: 精选
   type: url-test
   url: https://www.gstatic.com/generate_204
   interval: 120
   tolerance: 50
   lazy: false
   proxies:
-  - 精挑
-  - 海量
-  - 视频带宽
-  - 兜底
+  - P01-台湾 AnyTLS
+  - P02-台湾3 AnyTLS
+  - S01-香港 AnyTLS
+  - S02-台湾 AnyTLS
+  - S03-美国 Hysteria
+  - S04-美国 Hysteria
+- name: 长期线路
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 120
+  lazy: false
+  proxies:
+  - W1-WARP
+  - W2-WARP
+  - W3-WARP
+- name: 视频带宽
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 60
+  timeout: 3000
+  tolerance: 30
+  lazy: false
+  use:
+  - video
+  - fastpool
+  proxies: []
 - name: 精挑
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -152,25 +156,26 @@ proxy-groups:
 - name: 兜底
   type: fallback
   url: https://www.gstatic.com/generate_204
-  interval: 45
-  timeout: 3000
+  interval: 60
+  timeout: 2500
   lazy: false
   proxies:
-  - S01-🇭🇰 香港 | HKG 7
-  - S02-🇹🇼 台湾
-  - S03-🇺🇸_US_美国_IPV4 (7)
-  - S04-🇺🇸_US_美国_IPV4 (6)
+  - S01-香港 AnyTLS
+  - S02-台湾 AnyTLS
+  - S03-美国 Hysteria
+  - S04-美国 Hysteria
 - name: 手动
   type: select
   proxies:
   - 视频专线
+  - 精选
+  - 长期线路
   - 视频带宽
   - 兜底
   - 精挑
   - 海量
   use:
   - video
-  - video2
   - fastpool
   - nomorewalls
   - ripaojiedian
@@ -179,31 +184,84 @@ proxy-groups:
   - anaer
   - mahdibland
 rules:
-- DOMAIN-SUFFIX,jsdelivr.net,最快
-- DOMAIN-SUFFIX,githubusercontent.com,最快
 - DOMAIN-SUFFIX,video.twimg.com,视频专线
+- DOMAIN-SUFFIX,githubusercontent.com,视频专线
+- DOMAIN-SUFFIX,ghproxy.net,视频专线
+- DOMAIN-SUFFIX,jsdelivr.net,视频专线
+- DOMAIN-SUFFIX,github.io,DIRECT
 - DOMAIN-SUFFIX,cn,DIRECT
 - GEOIP,CN,DIRECT
-- MATCH,最快
+- MATCH,视频专线
 proxies:
-- name: S01-🇭🇰 香港 | HKG 7
+- name: W1-WARP
+  type: wireguard
+  server: engage.cloudflareclient.com
+  port: 2408
+  ip: 172.16.0.2
+  private-key: 'WP0F5fUeZiqspj2o4tS4NhpIFyLe5yyYj7Vr4HTHGEY='
+  public-key: 'bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo='
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+- name: W2-WARP
+  type: wireguard
+  server: 162.159.192.1
+  port: 2408
+  ip: 172.16.0.2
+  private-key: '+IgqgB/NbaithWkACRTTpvG+BCqRDpMKOQ1geB/drmg='
+  public-key: 'bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo='
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+- name: W3-WARP
+  type: wireguard
+  server: 162.159.193.10
+  port: 2408
+  ip: 172.16.0.2
+  private-key: '+H2+J9zFh3kPJljK7Tc5FMYVKtZu3of8p4k+m84lEXc='
+  public-key: 'bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo='
+  mtu: 1280
+  udp: true
+  remote-dns-resolve: true
+  dns:
+  - 1.1.1.1
+- name: P01-台湾 AnyTLS
+  type: anytls
+  server: rtifgjdr.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: P02-台湾3 AnyTLS
+  type: anytls
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+  udp: true
+- name: S01-香港 AnyTLS
+  type: anytls
   server: 56481.df6h451rh.xin
   port: 443
-  type: anytls
   password: 2902c46c8493
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: S02-🇹🇼 台湾
+- name: S02-台湾 AnyTLS
+  type: anytls
   server: mfjh645drfj1dr6j5.df6h451rh.xin
   port: 443
-  type: anytls
   password: 0324fbc29561
   client-fingerprint: chrome
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- type: hysteria
-  name: S03-🇺🇸_US_美国_IPV4 (7)
+- name: S03-美国 Hysteria
+  type: hysteria
   server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
@@ -216,8 +274,8 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
-- type: hysteria
-  name: S04-🇺🇸_US_美国_IPV4 (6)
+- name: S04-美国 Hysteria
+  type: hysteria
   server: 38.6.222.132
   port: 11008
   password: dongtaiwang.com
