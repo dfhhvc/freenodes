@@ -1,33 +1,18 @@
 proxies:
 - type: anytls
-  name: P01-🇭🇰_HK_香港_IPV4 (2)
-  server: ibsdsf.df6h451rh.xin
+  name: P01-🇹🇼_TW_台湾_IPV4 (2)
+  server: rtifgjdr.df6h451rh.xin
   port: 443
   password: 2902c46c8493
   tls: true
   servername: docs.microsoft.com
   sni: docs.microsoft.com
   skip-cert-verify: true
-- name: P02-🇭🇰 香港 | HKG 7
-  server: 56481.df6h451rh.xin
+- name: P02-🇹🇼 台湾3
+  server: er8u54dh.df6h451rh.xin
   port: 443
   type: anytls
   password: 2902c46c8493
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-- name: P03-🇺🇸 美国 | USA 14
-  server: f01.fzvip1.com
-  port: 27240
-  type: trojan
-  password: 13ad57a3-0db2-417d-9da3-85c6842c2534
-  sni: www.biliimg.com
-  skip-cert-verify: true
   udp: true
-- name: P04-🇯🇵 日本 | JPN 2
-  server: f01.fzvip1.com
-  port: 27160
-  type: trojan
-  password: 13ad57a3-0db2-417d-9da3-85c6842c2534
-  sni: www.biliimg.com
+  sni: px.ads.linkedin.com
   skip-cert-verify: true
-  udp: true
