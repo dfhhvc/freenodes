@@ -252,6 +252,25 @@ proxies:
   remote-dns-resolve: true
   dns:
   - 1.1.1.1
+- name: A1-美国 vmess
+  type: vmess
+  server: 185.242.5.122
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: A2-香港 anytls
+  type: anytls
+  server: 56481.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
 - name: P01-台湾 AnyTLS
   type: anytls
   server: rtifgjdr.df6h451rh.xin
